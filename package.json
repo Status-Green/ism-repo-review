@@ -1,0 +1,21 @@
+{
+  "name": "@status-green/ism-repo-review",
+  "version": "1.0.0",
+  "description": "Review a repository against ASD ISM controls and reconcile the evidence matrix.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Status-Green/ism-repo-review.git"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "files": [
+    "skills/ism-repo-review/"
+  ],
+  "pi": {
+    "skills": [
+      "./skills/ism-repo-review"
+    ]
+  }
+}

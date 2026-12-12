@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ism-repo-review",
+  "displayName": "ISM Repository Review",
+  "description": "Review a repository against the Australian Signals Directorate\u2019s Information Security Manual and produce findings with a control evidence matrix.",
+  "version": "1.0.0",
+  "logo": "assets/icon.svg",
+  "author": {
+    "name": "Status-Green",
+    "url": "https://github.com/Status-Green"
+  },
+  "homepage": "https://github.com/Status-Green/ism-repo-review",
+  "repository": "https://github.com/Status-Green/ism-repo-review",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "Review this repository against the current ASD ISM and give me the findings and full control evidence matrix."
+  ],
+  "keywords": [
+    "ism",
+    "security",
+    "audit"
+  ]
+}

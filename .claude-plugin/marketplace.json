@@ -1,0 +1,15 @@
+{
+  "name": "status-green",
+  "description": "Repository assessment skills from Status-Green.",
+  "owner": {
+    "name": "Status-Green",
+    "url": "https://github.com/Status-Green"
+  },
+  "plugins": [
+    {
+      "name": "ism-repo-review",
+      "source": "./",
+      "description": "Review a repository against the Australian Signals Directorate\u2019s Information Security Manual and produce findings with a control evidence matrix."
+    }
+  ]
+}

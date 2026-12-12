@@ -1,0 +1,73 @@
+name: Publish release ZIPs
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+      - '[0-9]*.[0-9]*.[0-9]*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check tag against package version
+        run: |
+          version=$(jq -r .version package.json)
+          if [[ ${RELEASE_TAG#v} != "$version" ]]; then
+            echo "Tag $RELEASE_TAG does not match package version $version." >&2
+            exit 1
+          fi
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Build and verify release ZIPs
+        run: |
+          python3 install.py marketplace-sync
+          python3 install.py marketplace-sync --check
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          archives=(
+            downloads/ism-repo-review.zip
+            downloads/ism-repo-review-antigravity.zip
+            downloads/ism-repo-review-openai.zip
+          )
+          prerelease=false
+          if [[ ${RELEASE_TAG%%+*} == *-* ]]; then
+            prerelease=true
+          fi
+
+          if ! release=$(gh release view "$RELEASE_TAG" --json isDraft,assets); then
+            gh release create "$RELEASE_TAG" "${archives[@]}" --verify-tag --generate-notes --prerelease="$prerelease"
+          elif jq -e .isDraft <<<"$release" >/dev/null; then
+            # An interrupted upload can leave a draft. Finish its assets before publishing.
+            gh release upload "$RELEASE_TAG" "${archives[@]}" --clobber
+            gh release edit "$RELEASE_TAG" --draft=false --prerelease="$prerelease"
+          else
+            for archive in "${archives[@]}"; do
+              name=${archive##*/}
+              if jq -e --arg name "$name" 'any(.assets[]; .name == $name)' <<<"$release" >/dev/null; then
+                gh release download "$RELEASE_TAG" --pattern "$name" --output "$RUNNER_TEMP/$name"
+                cmp "$archive" "$RUNNER_TEMP/$name"
+              else
+                gh release upload "$RELEASE_TAG" "$archive"
+              fi
+            done
+          fi

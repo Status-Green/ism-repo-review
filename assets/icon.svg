@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Checked control evidence matrix">
+  <rect x="19" y="19" width="154" height="154" rx="30" fill="#194a43"/>
+  <rect x="48" y="43" width="96" height="106" rx="10" fill="#faf8eb"/>
+  <path d="M59 68l5 5 10-12m-15 34 5 5 10-12m-15 34 5 5 10-12" fill="none" stroke="#176c58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 68h38M89 95h38M89 122h38" stroke="#194a43" stroke-width="6" stroke-linecap="round"/>
+</svg>

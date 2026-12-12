@@ -1,0 +1,22 @@
+{
+  "skills": [
+    {
+      "name": "ism-repo-review",
+      "version": "1.0.0",
+      "files": [
+        "SKILL.md",
+        "LICENSE",
+        "references/baseline-comparison.md",
+        "references/external-evidence.md",
+        "references/review-commands.md",
+        "scripts/actions.py",
+        "scripts/baseline.py",
+        "scripts/catalog.py",
+        "scripts/coverage.py",
+        "scripts/evidence.py",
+        "scripts/matrix.py",
+        "scripts/scope.py"
+      ]
+    }
+  ]
+}

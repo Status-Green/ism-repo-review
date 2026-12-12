@@ -1,0 +1,17 @@
+{
+  "name": "ism-repo-review",
+  "description": "Review a repository against the Australian Signals Directorate\u2019s Information Security Manual and produce findings with a control evidence matrix.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Status-Green",
+    "url": "https://github.com/Status-Green"
+  },
+  "homepage": "https://github.com/Status-Green/ism-repo-review",
+  "repository": "https://github.com/Status-Green/ism-repo-review",
+  "license": "MIT",
+  "keywords": [
+    "ism",
+    "security",
+    "audit"
+  ]
+}

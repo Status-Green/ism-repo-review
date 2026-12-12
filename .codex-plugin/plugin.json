@@ -1,0 +1,22 @@
+{
+  "name": "ism-repo-review",
+  "version": "1.0.0",
+  "description": "Review a repository against ASD's Information Security Manual and produce a control evidence matrix.",
+  "author": {
+    "name": "Status Green"
+  },
+  "repository": "https://github.com/Status-Green/ism-repo-review",
+  "license": "MIT",
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "ISM Repository Review",
+    "shortDescription": "Assess a repository against ASD ISM controls",
+    "developerName": "Status Green",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Review this repository against the current ASD ISM and give me the findings and full control evidence matrix."
+    ],
+    "logo": "./assets/icon.svg"
+  }
+}
